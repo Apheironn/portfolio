@@ -83,7 +83,7 @@
         <div class="text">
           <h3>PASR</h3>
           <p class="what">Source context for coding agents within a token budget, with file and line for everything it returns.</p>
-          <p>An open-source MCP server, published on PyPI. It searches a repository by text and by symbol, then packs the best passages into the budget. Every passage comes with a receipt: where it is, what it costs and why it was chosen. My master's thesis builds on it and asks when a coding agent should narrow its context at all.</p>
+          <p>An open-source MCP server, published on PyPI. It searches a repository by text and by symbol, then packs the best passages into the budget. Every passage comes with a receipt: where it is, what it costs and why it was chosen. The research side has its own project, <a href="#keyhole">Keyhole</a>.</p>
           <dl class="findings">
             <div><dt>What worked</dt><dd>It runs locally, without an index or a database, and every line can be traced back.</dd></div>
             <div><dt>What didn't</dt><dd>In a study with 40 questions, its best prompt policy used 18% more tokens than the simpler baseline. I kept the defaults.</dd></div>
@@ -102,6 +102,28 @@
             <li><code>__init__.py:1-62</code><span>part of the open file</span></li>
           </ul>
           <figcaption>Three of the ten selected passages. This shows how selection works, not how good the answers are.</figcaption>
+        </figure>
+      </article>
+
+      <article class="project" id="keyhole">
+        <div class="text">
+          <h3>Keyhole</h3>
+          <p class="what">My master's thesis: when and where should a language model see less?</p>
+          <p>It began with long documents. A layer in front of a 7B model picks the original passages that matter and leaves out the rest, without any training. The thesis takes the same question to coding agents, where cached prompts change the bill. It is due at TUHH in March 2027.</p>
+          <dl class="findings">
+            <div><dt>What worked</dt><dd>Two 7B models scored slightly higher on LongBench Pro with about half the input tokens and up to 24% less GPU memory.</dd></div>
+            <div><dt>What didn't</dt><dd>It didn't carry over to code: on RepoBench it used more tokens and gained nothing.</dd></div>
+          </dl>
+          <p class="more"><span>The thesis is still in progress, so its results are not here yet.</span></p>
+        </div>
+        <figure class="chart">
+          <p class="chart-title">Input tokens on LongBench Pro, full document = 100%</p>
+          <div class="bars" role="table" aria-label="Input tokens with the full document and with Keyhole">
+            <div role="row" class="pair"><span role="rowheader">Qwen2.5 7B</span><span role="cell" class="bar b" style="--v:100">100%</span><span role="cell" class="bar a" style="--v:50">50%</span></div>
+            <div role="row" class="pair"><span role="rowheader">Mistral 7B</span><span role="cell" class="bar b" style="--v:100">100%</span><span role="cell" class="bar a" style="--v:44.8">45%</span></div>
+          </div>
+          <p class="key"><span class="b">Full document</span><span class="a">Keyhole</span></p>
+          <figcaption>Measured on 24 tasks per model. That is a small sample, so read the higher scores as "no worse", not as "better".</figcaption>
         </figure>
       </article>
 
@@ -128,15 +150,52 @@
         </figure>
       </article>
 
+      <article class="project" id="surgical">
+        <div class="text">
+          <h3>Surgical instrument challenge</h3>
+          <p class="what">First place out of 15 groups at TUHH.</p>
+          <p>Recognize surgical instruments in images, then find where they are. The course Intelligent Systems in Medicine ran this as a competition with four rounds in winter 2025/26. In a team of three, we used CNN and SVM classifiers for the first task and YOLOv7 for the second.</p>
+          <dl class="findings">
+            <div><dt>What worked</dt><dd>We won a classification round with 99.79% F1 and a localization round with 0.73 mAP, 40% ahead of second place.</dd></div>
+            <div><dt>What didn't</dt><dd>In the last round we came seventh with 0.095 mAP. The best group reached 0.165.</dd></div>
+          </dl>
+        </div>
+        <figure class="chart">
+          <div class="win">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 8h28v16a14 14 0 0 1-28 0z"/><path class="ear" d="M18 13H8v5a10 10 0 0 0 11 10M46 13h10v5a10 10 0 0 1-11 10"/><path d="M29 37h6v9h-6zM20 46h24v9H20z"/><text x="32" y="26" text-anchor="middle">1</text></svg>
+            <p><b>1st place with 74 points</b><br>Second place had 58</p>
+          </div>
+          <ol class="columns" aria-label="Total points of the 15 groups, from first to last"><li class="us" style="--p:74"><b>74</b></li><li style="--p:58"><b>58</b></li><li style="--p:53"><b>53</b></li><li style="--p:51"><b>51</b></li><li style="--p:42"><b>42</b></li><li style="--p:36"><b>36</b></li><li style="--p:30"><b>30</b></li><li style="--p:21"><b>21</b></li><li style="--p:20"><b>20</b></li><li style="--p:11"><b>11</b></li><li style="--p:4"><b>4</b></li><li style="--p:2"><b>2</b></li><li style="--p:1"><b>1</b></li><li style="--p:1"><b>1</b></li><li style="--p:0"><b>0</b></li></ol>
+          <figcaption>Total points of all 15 groups after four rounds. Ours is the orange one.</figcaption>
+        </figure>
+      </article>
+
+      <article class="project" id="sentiment">
+        <div class="text">
+          <h3>Streaming sentiment platform</h3>
+          <p class="what">What do people on Reddit think of Apple and Samsung, while the discussion is still going?</p>
+          <p>Six of us built a pipeline with Kafka and Flink that replays Reddit comments in order and scores them live. I built the sentiment model: trained from scratch, updated with new comments, and replaced only when the new version passes three quality checks.</p>
+          <dl class="findings">
+            <div><dt>What worked</dt><dd>Mixing human-labeled examples into every update. The model learns new language without forgetting the old.</dd></div>
+            <div><dt>What didn't</dt><dd>Its confidence values weren't reliable, so the dashboard counts predictions instead of showing them.</dd></div>
+          </dl>
+        </div>
+        <figure class="chart">
+          <a href="media/sentiment.webp"><img src="media/sentiment.webp" width="1200" height="514" loading="lazy" alt="Dashboard with two lines over nine hours: sentiment toward Apple stays mostly above sentiment toward Samsung"></a>
+          <p class="chart-title after-img">Macro F1 of my model before and after retraining</p>
+          <div class="bars" role="table" aria-label="Macro F1 before and after retraining">
+            <div role="row" class="pair"><span role="rowheader">Reddit comments</span><span role="cell" class="bar b" style="--v:69">0.690</span><span role="cell" class="bar a" style="--v:75.8">0.758</span></div>
+            <div role="row" class="pair"><span role="rowheader">General language</span><span role="cell" class="bar b" style="--v:71.2">0.712</span><span role="cell" class="bar a" style="--v:86.5">0.865</span></div>
+          </div>
+          <p class="key"><span class="b">Before</span><span class="a">After</span></p>
+          <figcaption>Above: our dashboard with comments from April 2019. Blue is Apple, orange is Samsung.</figcaption>
+        </figure>
+      </article>
+
       <h3 class="list-title">More projects</h3>
       <ul class="list">
         <li><span class="year">2026</span><div><b>AirGuard-RC</b><p>Finds and tracks small aircraft in recorded video and shows the frame behind every detection. Still research: it misses many tiny objects and is well short of 30 frames per second.</p></div></li>
-        <li><span class="year">2026</span><div><b>Master</b><p>My own voice assistant with local speech recognition. It can suggest file changes and commits, but the model has no way to approve them. Only I can.</p></div></li>
-        <li><span class="year">2026</span><div><b>Long-context inference for 7B models</b><p>Picks and packs the relevant passages without any training. Higher LongBench Pro scores on two models with 52.6% fewer input tokens.</p></div></li>
         <li><span class="year">2026</span><div><b>Emergencycover</b><p>Where would one more fire station help Hamburg most? A seminar project with a teammate, using open map and population data.</p></div></li>
-        <li><span class="year">2026</span><div><b>Streaming sentiment platform</b><p>Kafka and Flink pipeline that retrains its own classifier and checks each new version before use. Average macro F1 rose from 0.701 to 0.812.</p></div></li>
-        <li><span class="year">2026</span><div><b><a href="https://github.com/Apheironn/hcai">Human-centric AI</a></b><p>Four interactive studies in one web app: training, explanations, deferring to a human expert, and learning preferences.</p></div></li>
-        <li><span class="year">2025</span><div><b>Surgical instrument challenge</b><p>First of 16 research groups: 99.79% F1 in classification, and 40% better localization than the runner-up.</p></div></li>
         <li><span class="year">2024</span><div><b>Skin cancer classification</b><p>An ensemble of several models with 89% accuracy. First at my university, second in the interuniversity graduation project competition.</p></div></li>
       </ul>
 

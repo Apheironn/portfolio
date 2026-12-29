@@ -115,7 +115,7 @@ code { font: 600 .92em/1.6 ui-monospace, "Cascadia Code", Consolas, monospace; o
 .flow span { display: block; color: var(--soft); font-size: .97rem; line-height: 1.45; }
 
 .list-title { margin-top: 56px; padding-top: 48px; border-top: 1px solid var(--line); }
-.list { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px 64px; }
+.list { margin-top: 26px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 48px; }
 .list li { display: grid; grid-template-columns: 3.2em minmax(0, 1fr); gap: 12px; }
 .list p { color: var(--soft); font-size: 1rem; line-height: 1.5; margin-top: 2px; }
 .list b { font-size: 1.08rem; }
@@ -125,6 +125,20 @@ code { font: 600 .92em/1.6 ui-monospace, "Cascadia Code", Consolas, monospace; o
 .early video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 8px; background: var(--dot-off); }
 .early figcaption b { display: block; color: var(--ink); }
 .early li + li { margin-top: 12px; }
+
+.chart img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.after-img { margin-top: 24px; }
+p.key { margin-top: 14px; font-size: .93rem; color: var(--soft); }
+.win { display: flex; align-items: center; gap: 16px; }
+.win p { line-height: 1.45; color: var(--soft); }
+.win b { font-size: 1.2rem; color: var(--ink); }
+.win svg { width: 72px; flex: none; fill: var(--signal-fill); }
+.win .ear { fill: none; stroke: var(--signal-fill); stroke-width: 4; }
+.win text { fill: #12212e; font-weight: 800; font-size: 19px; }
+.columns { margin-top: 24px; height: 200px; display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 5px; align-items: end; border-bottom: 2px solid var(--line); }
+.columns li { position: relative; height: calc(var(--p) / 74 * 172px); min-height: 1px; background: var(--muted-fill); border-radius: 3px 3px 0 0; }
+.columns .us { background: var(--signal-fill); }
+.columns b { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font-size: .82rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 /* experience */
 .jobs { margin-top: 34px; }
