@@ -83,7 +83,7 @@
         <div class="text">
           <h3>PASR</h3>
           <p class="what">Source context for coding agents within a token budget, with file and line for everything it returns.</p>
-          <p>An open-source MCP server, published on PyPI. It searches a repository by text and by symbol, then packs the best passages into the budget. Every passage comes with a receipt: where it is, what it costs and why it was chosen. The research side has its own project, <a href="#keyhole">Keyhole</a>.</p>
+          <p>An open-source MCP server, published on PyPI. It searches a repository by text and by symbol, then packs the best passages into the budget. Every passage comes with a receipt: where it is, what it costs and why it was chosen. The research side has its own project, <a href="#occam">Occam</a>.</p>
           <dl class="findings">
             <div><dt>What worked</dt><dd>It runs locally, without an index or a database, and every line can be traced back.</dd></div>
             <div><dt>What didn't</dt><dd>In a study with 40 questions, its best prompt policy used 18% more tokens than the simpler baseline. I kept the defaults.</dd></div>
@@ -105,11 +105,11 @@
         </figure>
       </article>
 
-      <article class="project" id="keyhole">
+      <article class="project" id="occam">
         <div class="text">
-          <h3>Keyhole</h3>
+          <h3>Occam</h3>
           <p class="what">My master's thesis: when and where should a language model see less?</p>
-          <p>It began with long documents. A layer in front of a 7B model picks the original passages that matter and leaves out the rest, without any training. The thesis takes the same question to coding agents, where cached prompts change the bill. It is due at TUHH in March 2027.</p>
+          <p>Named after Occam's razor: use no more than you need. It began with long documents. A layer in front of a 7B model picks the original passages that matter and leaves out the rest, without any training. The thesis takes the same question to coding agents, where cached prompts change the bill. It is due at TUHH in March 2027.</p>
           <dl class="findings">
             <div><dt>What worked</dt><dd>Two 7B models scored slightly higher on LongBench Pro with about half the input tokens and up to 24% less GPU memory.</dd></div>
             <div><dt>What didn't</dt><dd>It didn't carry over to code: on RepoBench it used more tokens and gained nothing.</dd></div>
@@ -118,11 +118,11 @@
         </div>
         <figure class="chart">
           <p class="chart-title">Input tokens on LongBench Pro, full document = 100%</p>
-          <div class="bars" role="table" aria-label="Input tokens with the full document and with Keyhole">
+          <div class="bars" role="table" aria-label="Input tokens with the full document and with Occam">
             <div role="row" class="pair"><span role="rowheader">Qwen2.5 7B</span><span role="cell" class="bar b" style="--v:100">100%</span><span role="cell" class="bar a" style="--v:50">50%</span></div>
             <div role="row" class="pair"><span role="rowheader">Mistral 7B</span><span role="cell" class="bar b" style="--v:100">100%</span><span role="cell" class="bar a" style="--v:44.8">45%</span></div>
           </div>
-          <p class="key"><span class="b">Full document</span><span class="a">Keyhole</span></p>
+          <p class="key"><span class="b">Full document</span><span class="a">Occam</span></p>
           <figcaption>Measured on 24 tasks per model. That is a small sample, so read the higher scores as "no worse", not as "better".</figcaption>
         </figure>
       </article>
@@ -155,19 +155,26 @@
         <div class="text">
           <h3>Surgical instrument challenge</h3>
           <p class="what">First place out of 15 groups at TUHH.</p>
-          <p>Recognize surgical instruments in images, then find where they are. The course Intelligent Systems in Medicine ran this as a competition with four rounds in winter 2025/26. In a team of three, we used CNN and SVM classifiers for the first task and YOLOv7 for the second.</p>
+          <p>Name the instrument in an image from surgery, then find where it is. The course Intelligent Systems in Medicine ran this as a competition in winter 2025/26, and each of the four rounds had its own rules. In our team of three, I set up training, evaluation and submissions for the detector and labeled about 30% of its images.</p>
           <dl class="findings">
-            <div><dt>What worked</dt><dd>We won a classification round with 99.79% F1 and a localization round with 0.73 mAP, 40% ahead of second place.</dd></div>
-            <div><dt>What didn't</dt><dd>In the last round we came seventh with 0.095 mAP. The best group reached 0.165.</dd></div>
+            <div><dt>What worked</dt><dd>Training our detector on video frames we labeled ourselves. It finished 40% ahead of second place.</dd></div>
+            <div><dt>What didn't</dt><dd>It scored 0.99 on our own images but 0.73 in the competition. Bigger models didn't close that gap.</dd></div>
           </dl>
         </div>
         <figure class="chart">
           <div class="win">
             <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 8h28v16a14 14 0 0 1-28 0z"/><path class="ear" d="M18 13H8v5a10 10 0 0 0 11 10M46 13h10v5a10 10 0 0 1-11 10"/><path d="M29 37h6v9h-6zM20 46h24v9H20z"/><text x="32" y="26" text-anchor="middle">1</text></svg>
-            <p><b>1st place with 74 points</b><br>Second place had 58</p>
+            <p><b>1st place with 74 points</b></p>
           </div>
+          <ol class="rounds">
+            <li><div><b>Name it, without deep learning</b><span>SVM on hand-made color, shape and texture features</span></div><p><b>2nd</b><span>98.75% F1</span></p></li>
+            <li class="first"><div><b>Name it, with a neural network</b><span>CNN that learns the features itself</span></div><p><b>1st</b><span>99.79% F1</span></p></li>
+            <li class="first"><div><b>Find it, with a detector we train</b><span>YOLO on images we labeled</span></div><p><b>1st</b><span>0.73 mAP</span></p></li>
+            <li><div><b>Find it, without training</b><span>Only prompts for Grounding DINO, a ready-made model</span></div><p><b>7th</b><span>0.095 mAP</span></p></li>
+          </ol>
+          <p class="chart-title after-img">Total points of all 15 groups</p>
           <ol class="columns" aria-label="Total points of the 15 groups, from first to last"><li class="us" style="--p:74"><b>74</b></li><li style="--p:58"><b>58</b></li><li style="--p:53"><b>53</b></li><li style="--p:51"><b>51</b></li><li style="--p:42"><b>42</b></li><li style="--p:36"><b>36</b></li><li style="--p:30"><b>30</b></li><li style="--p:21"><b>21</b></li><li style="--p:20"><b>20</b></li><li style="--p:11"><b>11</b></li><li style="--p:4"><b>4</b></li><li style="--p:2"><b>2</b></li><li style="--p:1"><b>1</b></li><li style="--p:1"><b>1</b></li><li style="--p:0"><b>0</b></li></ol>
-          <figcaption>Total points of all 15 groups after four rounds. Ours is the orange one.</figcaption>
+          <figcaption>Each round gave up to 25 points. Our group is the orange bar.</figcaption>
         </figure>
       </article>
 
@@ -202,8 +209,8 @@
 
       <h3 class="list-title">Where I started</h3>
       <div class="early">
-        <figure><video src="media/korug.mp4" poster="media/korug.jpg" controls muted loop playsinline preload="none" aria-label="A small four-wheeled robot driving across a room"></video><figcaption><b>Korug</b> A robot that drives and flies. It won the first-year engineering project competition.</figcaption></figure>
-        <figure><video src="media/parts.mp4" poster="media/parts.jpg" controls muted loop playsinline preload="none" aria-label="A camera recognizing metal parts"></video><figcaption><b>Part recognition</b> Tells 15 components apart on a production line with OpenCV.</figcaption></figure>
+        <figure><video src="media/korug.mp4" poster="media/korug.jpg" controls muted loop playsinline preload="none" aria-label="A small four-wheeled robot driving across a room"></video><figcaption><b>Korug, 2020</b> A robot that drives and flies. It won the first-year engineering project competition.</figcaption></figure>
+        <figure><video src="media/parts.mp4" poster="media/parts.jpg" controls muted loop playsinline preload="none" aria-label="A camera recognizing metal parts"></video><figcaption><b>Part recognition, 2021</b> Tells 15 components apart on a production line with OpenCV.</figcaption></figure>
         <ul>
           <li><a href="https://github.com/Apheironn/End-to-End-Galaxy-Classification">Galaxy classification</a>, from training to a web app on AWS</li>
           <li><a href="https://github.com/Apheironn/ml-algorithms-from-scratch">Machine learning algorithms from scratch</a></li>
@@ -216,9 +223,9 @@
     <section id="experience" class="wrap">
       <h2>Experience</h2>
       <ul class="jobs">
-        <li><p class="when">Nov 2024 to today</p><div><h3>Data Scientist, working student</h3><p class="org">Vattenfall, Trading Analysis &amp; Algorithms, Hamburg</p><p>I'm the only machine learning engineer on the desk. I build the models that estimate past wind and solar generation across Europe and forecast it up to 15 days ahead. They retrain every day on new data and are checked against what was really generated. Traders see the result in a dashboard I built.</p></div></li>
-        <li><p class="when">Feb to Jun 2024</p><div><h3>Computer Vision Engineer, intern</h3><p class="org">HAVELSAN, Ankara</p><p>Python and C++ components for radar and imaging workflows, including HDR preprocessing and object labeling.</p></div></li>
-        <li><p class="when">Jan to Feb 2024</p><div><h3>Data Scientist, intern</h3><p class="org">ISSD Electronics, Ankara</p><p>Core machine learning algorithms from scratch, and data analysis for products.</p></div></li>
+        <li><p class="when">Nov 2024 to today</p><div><h3>Data Scientist, working student</h3><p class="org">Vattenfall, Trading Analysis &amp; Algorithms, Hamburg</p><ul><li>Trained and shipped CNN-based models for wind and solar backcasting and 15-day generation forecasting across Europe, with 5–15% lower RMSE on backcasts and about 50% lower MAE on the 15-day horizon than external providers.</li><li>Built training as a reproducible, automated pipeline: models are retrained daily on new data, evaluated against actual generation and external forecasts, and published without manual steps.</li><li>Containerized the workflow with Docker; the pipelines ingest, process and store 10+ TB of historical data.</li><li>Deployed a forecasting dashboard used daily by energy traders; sole ML engineer on the desk.</li></ul></div></li>
+        <li><p class="when">Feb to Jun 2024</p><div><h3>Computer Vision Engineer, intern</h3><p class="org">HAVELSAN, Ankara</p><ul><li>Developed Python and C++ computer vision components for defense radar and imaging workflows, including HDR preprocessing and object-labeling pipelines.</li><li>Tuned image preprocessing and model configurations to improve detection precision and labeling quality.</li></ul></div></li>
+        <li><p class="when">Jan to Feb 2024</p><div><h3>Data Scientist, intern</h3><p class="org">ISSD Electronics, Ankara</p><ul><li>Implemented core ML algorithms from scratch and conducted EDA to support data-driven product analysis.</li></ul></div></li>
         <li><p class="when">Sep 2024 to 2027</p><div><h3>M.Sc. Data Science</h3><p class="org">Hamburg University of Technology (TUHH)</p></div></li>
         <li><p class="when">Sep 2020 to Jul 2024</p><div><h3>B.Sc. Computer Engineering</h3><p class="org">Ostim Technical University, Ankara</p></div></li>
       </ul>
