@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mertcan Catak, machine learning engineer</title>
+  <meta name="description" content="Machine learning engineer in Hamburg. Forecasting models for European energy markets, post-training of small language models, and tools for coding agents.">
+  <link rel="canonical" href="https://apheironn.github.io/portfolio/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://apheironn.github.io/portfolio/">
+  <meta property="og:title" content="Mertcan Catak, machine learning engineer">
+  <meta property="og:description" content="I train models, test what they really learned, and put them into daily use.">
+  <meta property="og:image" content="https://apheironn.github.io/portfolio/media/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#projects">Skip to projects</a>
+
+  <header class="top wrap">
+    <a class="me" href="#top">Mertcan Catak</a>
+    <nav aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="intro">
+        <h1>I train models, test what they really learned, and put them into daily use.</h1>
+        <p class="lead">I'm a machine learning engineer in Hamburg. At Vattenfall I build the wind and solar forecasts that energy traders work with every day. I'm finishing my M.Sc. in Data Science at TUHH and can start full-time in June 2027.</p>
+        <p class="links">
+          <a class="button" href="https://www.linkedin.com/in/mertcancatak/">LinkedIn</a>
+          <a class="button quiet" href="https://github.com/Apheironn">GitHub</a>
+          <a class="button quiet" href="https://huggingface.co/Apheironn">Hugging Face</a>
+        </p>
+      </div>
+
+      <figure class="field">
+        <svg id="dots" viewBox="0 0 800 500" role="img" aria-label="981 of 1,000 dots filled: share of aerospace calculations solved after training"></svg>
+        <p class="count" aria-live="polite"><strong id="count">981</strong> <span id="countText">of 1,000 aerospace calculations solved after training</span></p>
+        <div class="modes" role="group" aria-label="Choose a test">
+          <button type="button" data-n="163" data-text="of 1,000 aerospace calculations solved before training">Before training</button>
+          <button type="button" data-n="981" data-text="of 1,000 aerospace calculations solved after training" aria-pressed="true">After training</button>
+          <button type="button" data-n="764" data-text="of 1,000 when the same calculations are worded differently">Reworded</button>
+          <button type="button" data-n="150" data-text="of 1,000 on real engineering exam questions">Real exam</button>
+        </div>
+        <figcaption>One 1.7B language model that I trained on a single 16 GB GPU, in four tests. Shares are shown per 1,000 and were measured on 1,000, 1,000, 500 and 133 questions. <a href="#certiflight">Read about Certiflight</a></figcaption>
+      </figure>
+    </section>
+
+    <section id="projects" class="wrap">
+      <h2>Projects</h2>
+
+      <article class="project" id="certiflight">
+        <div class="text">
+          <h3>Certiflight</h3>
+          <p class="what">Teaching a small open model to do aerospace calculations that pass an independent check.</p>
+          <p>A program generates engineering problems with mixed units and checks every answer, both the value and the unit. That check is also the training signal: first the model learns from verified solutions of a larger model, then from its own correct attempts (GRPO). Version 2 writes a short Python program instead of doing the arithmetic itself.</p>
+          <dl class="findings">
+            <div><dt>What worked</dt><dd>It solves chains of three or four formulas, although training stopped at two.</dd></div>
+            <div><dt>What didn't</dt><dd>On real exam questions it got worse: 15.0% against 20.5% before training.</dd></div>
+          </dl>
+          <p class="more"><a href="https://github.com/Apheironn/certiflight">Code</a> <a href="https://huggingface.co/Apheironn/Certiflight-1.7B-code">Model</a> <a href="https://github.com/Apheironn/certiflight/blob/main/docs/WRITEUP.md">Write-up</a></p>
+        </div>
+        <figure class="chart">
+          <p class="chart-title">Problems of a kind it never saw in training, solved</p>
+          <div class="bars" role="table" aria-label="Share of unseen problem kinds solved, Certiflight 1.7B against untrained Qwen3-8B">
+            <div role="row" class="pair"><span role="rowheader">New pairs of formulas</span><span role="cell" class="bar a" style="--v:67.2">67.2%</span><span role="cell" class="bar b" style="--v:24.8">24.8%</span></div>
+            <div role="row" class="pair"><span role="rowheader">Chains of 3 or 4 formulas</span><span role="cell" class="bar a" style="--v:84.6">84.6%</span><span role="cell" class="bar b" style="--v:25.8">25.8%</span></div>
+            <div role="row" class="pair"><span role="rowheader">Held-out problem types</span><span role="cell" class="bar a" style="--v:34.3">34.3%</span><span role="cell" class="bar b" style="--v:20">20.0%</span></div>
+          </div>
+          <figcaption class="key"><span class="a">Certiflight, 1.7B</span><span class="b">Qwen3-8B, untrained</span></figcaption>
+        </figure>
+      </article>
+
+      <article class="project" id="pasr">
+        <div class="text">
+          <h3>PASR</h3>
+          <p class="what">Source context for coding agents within a token budget, with file and line for everything it returns.</p>
+          <p>An open-source MCP server, published on PyPI. It searches a repository by text and by symbol, then packs the best passages into the budget. Every passage comes with a receipt: where it is, what it costs and why it was chosen. My master's thesis builds on it and asks when a coding agent should narrow its context at all.</p>
+          <dl class="findings">
+            <div><dt>What worked</dt><dd>It runs locally, without an index or a database, and every line can be traced back.</dd></div>
+            <div><dt>What didn't</dt><dd>In a study with 40 questions, its best prompt policy used 18% more tokens than the simpler baseline. I kept the defaults.</dd></div>
+          </dl>
+          <p class="more"><a href="https://github.com/Apheironn/pasr">Code</a> <a href="https://pypi.org/project/pasr-mcp/">PyPI</a></p>
+        </div>
+        <figure class="chart">
+          <p class="chart-title">"How are redirects resolved and followed?" asked about the requests library</p>
+          <div class="budget" role="img" aria-label="2,718 of 42,768 source tokens were selected">
+            <span class="share"></span>
+          </div>
+          <p class="budget-text"><b>2,718 tokens selected</b> from 42,768 in 0.3 seconds</p>
+          <ul class="spans">
+            <li><code>sessions.py:694-754</code><span>matches the words of the question</span></li>
+            <li><code>models.py:981-995</code><span>matches a symbol</span></li>
+            <li><code>__init__.py:1-62</code><span>part of the open file</span></li>
+          </ul>
+          <figcaption>Three of the ten selected passages. This shows how selection works, not how good the answers are.</figcaption>
+        </figure>
+      </article>
+
+      <article class="project" id="honeymesh">
+        <div class="text">
+          <h3>HoneyMesh</h3>
+          <p class="what">SSH honeypots that show which attacks belong together.</p>
+          <p>Decoy servers in Germany and the United States record what attackers do after they log in. HoneyMesh groups those sessions into campaigns by shared client, script and payload. I build it with one partner and own the data side: sessions, campaign grouping, quality checks and the methodology.</p>
+          <dl class="findings">
+            <div><dt>What worked</dt><dd>Every link between two sessions is evidence that can be shown.</dd></div>
+            <div><dt>What didn't</dt><dd>The clustering method we planned (HDBSCAN) split the largest campaign by timing, so we dropped it.</dd></div>
+          </dl>
+          <p class="more"><span>Running since October 2026. The code is private until the public launch.</span></p>
+        </div>
+        <figure class="chart">
+          <p class="chart-title">From a login attempt to a campaign</p>
+          <ol class="flow">
+            <li><b>Honeypots</b><span>Cowrie, outbound traffic blocked</span></li>
+            <li><b>Delivery</b><span>Vector, with a disk buffer for outages</span></li>
+            <li><b>Collector</b><span>FastAPI, passwords encrypted on arrival</span></li>
+            <li><b>Storage</b><span>ClickHouse, each event kept once</span></li>
+            <li><b>Campaigns</b><span>Regrouped every hour, then audited against their members</span></li>
+          </ol>
+        </figure>
+      </article>
+
+      <h3 class="list-title">More projects</h3>
+      <ul class="list">
+        <li><span class="year">2026</span><div><b>AirGuard-RC</b><p>Finds and tracks small aircraft in recorded video and shows the frame behind every detection. Still research: it misses many tiny objects and is well short of 30 frames per second.</p></div></li>
+        <li><span class="year">2026</span><div><b>Master</b><p>My own voice assistant with local speech recognition. It can suggest file changes and commits, but the model has no way to approve them. Only I can.</p></div></li>
+        <li><span class="year">2026</span><div><b>Long-context inference for 7B models</b><p>Picks and packs the relevant passages without any training. Higher LongBench Pro scores on two models with 52.6% fewer input tokens.</p></div></li>
+        <li><span class="year">2026</span><div><b>Emergencycover</b><p>Where would one more fire station help Hamburg most? A seminar project with a teammate, using open map and population data.</p></div></li>
+        <li><span class="year">2026</span><div><b>Streaming sentiment platform</b><p>Kafka and Flink pipeline that retrains its own classifier and checks each new version before use. Average macro F1 rose from 0.701 to 0.812.</p></div></li>
+        <li><span class="year">2026</span><div><b><a href="https://github.com/Apheironn/hcai">Human-centric AI</a></b><p>Four interactive studies in one web app: training, explanations, deferring to a human expert, and learning preferences.</p></div></li>
+        <li><span class="year">2025</span><div><b>Surgical instrument challenge</b><p>First of 16 research groups: 99.79% F1 in classification, and 40% better localization than the runner-up.</p></div></li>
+        <li><span class="year">2024</span><div><b>Skin cancer classification</b><p>An ensemble of several models with 89% accuracy. First at my university, second in the interuniversity graduation project competition.</p></div></li>
+      </ul>
+
+      <h3 class="list-title">Where I started</h3>
+      <div class="early">
+        <figure><video src="media/korug.mp4" poster="media/korug.jpg" controls muted loop playsinline preload="none" aria-label="A small four-wheeled robot driving across a room"></video><figcaption><b>Korug</b> A robot that drives and flies. It won the first-year engineering project competition.</figcaption></figure>
+        <figure><video src="media/parts.mp4" poster="media/parts.jpg" controls muted loop playsinline preload="none" aria-label="A camera recognizing metal parts"></video><figcaption><b>Part recognition</b> Tells 15 components apart on a production line with OpenCV.</figcaption></figure>
+        <ul>
+          <li><a href="https://github.com/Apheironn/End-to-End-Galaxy-Classification">Galaxy classification</a>, from training to a web app on AWS</li>
+          <li><a href="https://github.com/Apheironn/ml-algorithms-from-scratch">Machine learning algorithms from scratch</a></li>
+          <li><a href="https://github.com/Apheironn/End-to-End-Machine-Learning-MLflow-Project">Car price model</a> with MLflow tracking</li>
+          <li><a href="https://github.com/Apheironn/End-to-End-Machine-Learning-House-Price-Predict-Project">House price model</a> with CatBoost and Docker</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="experience" class="wrap">
+      <h2>Experience</h2>
+      <ul class="jobs">
+        <li><p class="when">Nov 2024 to today</p><div><h3>Data Scientist, working student</h3><p class="org">Vattenfall, Trading Analysis &amp; Algorithms, Hamburg</p><p>I'm the only machine learning engineer on the desk. I build the models that estimate past wind and solar generation across Europe and forecast it up to 15 days ahead. They retrain every day on new data and are checked against what was really generated. Traders see the result in a dashboard I built.</p></div></li>
+        <li><p class="when">Feb to Jun 2024</p><div><h3>Computer Vision Engineer, intern</h3><p class="org">HAVELSAN, Ankara</p><p>Python and C++ components for radar and imaging workflows, including HDR preprocessing and object labeling.</p></div></li>
+        <li><p class="when">Jan to Feb 2024</p><div><h3>Data Scientist, intern</h3><p class="org">ISSD Electronics, Ankara</p><p>Core machine learning algorithms from scratch, and data analysis for products.</p></div></li>
+        <li><p class="when">Sep 2024 to 2027</p><div><h3>M.Sc. Data Science</h3><p class="org">Hamburg University of Technology (TUHH)</p></div></li>
+        <li><p class="when">Sep 2020 to Jul 2024</p><div><h3>B.Sc. Computer Engineering</h3><p class="org">Ostim Technical University, Ankara</p></div></li>
+      </ul>
+      <dl class="tools">
+        <div><dt>Models</dt><dd>PyTorch, Hugging Face Transformers, TensorFlow, scikit-learn, OpenCV</dd></div>
+        <div><dt>Language models</dt><dd>SFT, GRPO, LoRA, TRL, vLLM, evaluation, MCP, retrieval</dd></div>
+        <div><dt>Engineering</dt><dd>Python, C++, SQL, Docker, CI/CD, Linux, Azure, AWS, Kafka, Flink</dd></div>
+        <div><dt>Languages</dt><dd>English (fluent), Turkish (native)</dd></div>
+      </dl>
+    </section>
+
+    <section id="contact" class="wrap contact">
+      <h2>Looking for someone who measures before claiming?</h2>
+      <p>I'm interested in model development, energy, aerospace and autonomous systems, in Germany, the UK or the US. The quickest way to reach me is LinkedIn.</p>
+      <p class="links"><a class="button" href="https://www.linkedin.com/in/mertcancatak/">Message me on LinkedIn</a></p>
+    </section>
+  </main>
+
+  <footer class="wrap"><p>Mertcan Catak, Hamburg. Updated December 2026.</p></footer>
+  <script src="main.js" type="module"></script>
+</body>
+</html>
